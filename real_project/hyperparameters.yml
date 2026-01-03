@@ -1,0 +1,47 @@
+cartpole1:
+  env_id: CartPole-v1
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1
+  epsilon_decay: 0.9995
+  epsilon_min: 0.05
+  network_sync_rate: 10
+  learning_rate_a: 0.001
+  discount_factor_g: 0.99
+  stop_on_reward: 100000
+  fc1_nodes: 10
+
+flappybird1:
+  env_id: FlappyBird-v0
+  #replay_memory_size: the memory size to keep the training experience, if the memory is full, it will remove the oldest memory
+  replay_memory_size: 100000
+  #mini_batch_size: the AI looks at 32 random experiences from its memory at once to make the learning more stable and prevent over-reacting
+  mini_batch_size: 32
+
+  #epsilon: the parameter that sets the randomness of the agent
+  #epsilon_init: starting point for exploration. A value of 1.0 (100%) means that the bird acts purely randomly to discover how the world works
+  epsilon_init: 1.0
+  #epsilon_decay: reduces the randomness every episode by multiplying the randomness, slowly shifting the bird from guessing to learnin
+  epsilon_decay: 0.99996
+  #epsilon_min: the lowest number of the randomness. Keeps a 1% chance of doing a random move to ensure it never gets stuck in a bad habit
+  epsilon_min: 0.01
+
+  #network_sync_rate: The number of steps the agent plays before copying weights from the "Policy Network" to the "Target Network".
+  #This establishes stability by keeping the target fixed for a while, preventing the AI from chasing a moving target.
+  network_sync_rate: 1000
+
+  #learning_rate_a: controls the magnitude of change to the weight during an update. Small rate prevents a bad learning from ruining a good strategy
+  #NewWeight = OldWeight - (Error \times LearningRate)
+  learning_rate_a: 0.0001
+
+  #discount_factor_g: controls the mathematical definition of "Total Reward" in the Bellman Equation.
+  #When the AI calculates the Q-Value, it looks at both the points it gets now and the best possible points it can get later.
+  #Q_Value = (Reward_Now) + (Discount_Factor * Max_Future_Reward)
+  discount_factor_g: 0.99
+
+  #stop_on_reward: stops training when the agent reaches that score
+  stop_on_reward: 130
+  #fc1_nodes: width of the neural network (how many "neurons" are in each hidden layer).
+  fc1_nodes: 128
+  env_make_params:
+    use_lidar: False
